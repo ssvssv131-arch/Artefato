@@ -77,4 +77,36 @@ function cleanVoterId(v) {
   return v.trim().slice(0, 128);
 }
 
-module.exports = { BASE, CONFIGURED, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId };
+// Abuse guard: block an IP for hours when it hammers the API.
+// Normal visitors make ~3 calls per visit, so 100 calls in 10 minutes
+// is far above any human. A blocked IP gets 429 until the block expires.
+const BLOCK_TTL_S = 7200; // 2 hours
+const RATE_WINDOW_S = 600; // 10 minutes
+const RATE_MAX = 100;
+
+function getClientIp(req) {
+  const xff = (req.headers && req.headers['x-forwarded-for']) || '';
+  const first = String(xff).split(',')[0].trim();
+  if (first) return first;
+  return (req.headers && req.headers['x-real-ip']) || 'unknown';
+}
+
+async function checkAbuse(req) {
+  if (!CONFIGURED) return { blocked: false };
+  const ip = getClientIp(req);
+  if (!ip || ip === 'unknown') return { blocked: false };
+  const blockKey = 'block:' + ip;
+  const blocked = await redis('/get/' + encodeURIComponent(blockKey));
+  if (blocked.result) return { blocked: true };
+  const key = 'rate:' + ip;
+  const count = await redis('/incr/' + encodeURIComponent(key));
+  const n = parseInt(count.result, 10);
+  if (n === 1) await redis('/expire/' + encodeURIComponent(key) + '/' + RATE_WINDOW_S);
+  if (n > RATE_MAX) {
+    await redis('/set/' + encodeURIComponent(blockKey) + '/1/EX/' + BLOCK_TTL_S);
+    return { blocked: true };
+  }
+  return { blocked: false };
+}
+
+module.exports = { BASE, CONFIGURED, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId, checkAbuse };

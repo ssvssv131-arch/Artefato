@@ -2,7 +2,7 @@
 // Like and dislike are mutually exclusive; the same voterId never counts twice.
 // vote === null (or anything else) removes the current vote.
 // Response: { likes, dislikes, views, vote, backend: true }
-const { CONFIGURED, BASE, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId } = require('./_lib');
+const { CONFIGURED, BASE, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId, checkAbuse } = require('./_lib');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed' });
@@ -15,6 +15,8 @@ module.exports = async (req, res) => {
   if (!voterId) return sendJson(res, 400, { error: 'missing_voterId' });
 
   try {
+    const abuse = await checkAbuse(req);
+    if (abuse.blocked) return sendJson(res, 429, { error: 'rate_limited', retry_after_seconds: 7200 });
     await ensureSeeded();
     const key = 'vote:' + voterId;
     const prevData = await redis('/get/' + encodeURIComponent(key));

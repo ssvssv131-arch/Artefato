@@ -2,7 +2,7 @@
 // Counts +1 view per voter per hour (server-side guard). The frontend also
 // only calls once per session via sessionStorage.
 // Response: { likes, dislikes, views, backend: true }
-const { CONFIGURED, BASE, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId } = require('./_lib');
+const { CONFIGURED, BASE, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId, checkAbuse } = require('./_lib');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed' });
@@ -14,6 +14,8 @@ module.exports = async (req, res) => {
   if (!voterId) return sendJson(res, 400, { error: 'missing_voterId' });
 
   try {
+    const abuse = await checkAbuse(req);
+    if (abuse.blocked) return sendJson(res, 429, { error: 'rate_limited', retry_after_seconds: 7200 });
     await ensureSeeded();
     const seenKey = 'viewed:' + voterId;
     const seen = await redis('/get/' + encodeURIComponent(seenKey));
