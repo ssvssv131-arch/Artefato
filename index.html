@@ -1388,9 +1388,9 @@
 
         function fmt(n) { return n.toLocaleString('pt-BR'); }
         function render() {
-          likeCount.textContent = fmt(likes);
-          dislikeCount.textContent = fmt(dislikes);
-          viewCount.textContent = fmt(views);
+          likeCount.textContent = fmt(Math.max(BASE_LIKES, likes));
+          dislikeCount.textContent = fmt(Math.max(BASE_DISLIKES, dislikes));
+          viewCount.textContent = fmt(Math.max(BASE_VIEWS, views));
           likeBtn.classList.toggle('is-active', vote === 'like');
           dislikeBtn.classList.toggle('is-active', vote === 'dislike');
           likeBtn.setAttribute('aria-pressed', vote === 'like' ? 'true' : 'false');
@@ -1413,7 +1413,7 @@
             .then(function (d) {
               if (!d || d.backend !== true || typeof d.likes !== 'number') return;
               apiUp = true;
-              likes = d.likes; dislikes = d.dislikes; views = d.views;
+              likes = Math.max(BASE_LIKES, d.likes); dislikes = Math.max(BASE_DISLIKES, d.dislikes); views = Math.max(BASE_VIEWS, d.views);
               vote = d.vote === 'like' || d.vote === 'dislike' ? d.vote : '';
               saveCounts();
               render();
@@ -1434,7 +1434,7 @@
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (d) {
               if (!d || d.backend !== true || typeof d.views !== 'number') return;
-              views = d.views;
+              views = Math.max(BASE_VIEWS, d.views);
               render();
             })
             .catch(function () {});
@@ -1442,10 +1442,10 @@
 
         likeBtn.addEventListener('click', function () {
           if (vote === 'like') {
-            likes = Math.max(0, likes - 1);
+            likes = Math.max(BASE_LIKES, likes - 1);
             vote = '';
           } else {
-            if (vote === 'dislike') dislikes = Math.max(0, dislikes - 1);
+            if (vote === 'dislike') dislikes = Math.max(BASE_DISLIKES, dislikes - 1);
             likes++;
             vote = 'like';
           }
@@ -1456,10 +1456,10 @@
 
         dislikeBtn.addEventListener('click', function () {
           if (vote === 'dislike') {
-            dislikes = Math.max(0, dislikes - 1);
+            dislikes = Math.max(BASE_DISLIKES, dislikes - 1);
             vote = '';
           } else {
-            if (vote === 'like') likes = Math.max(0, likes - 1);
+            if (vote === 'like') likes = Math.max(BASE_LIKES, likes - 1);
             dislikes++;
             vote = 'dislike';
           }
@@ -1475,7 +1475,7 @@
           .then(function (d) {
             if (!d || d.backend !== true || typeof d.likes !== 'number') throw new Error('no backend');
             apiUp = true;
-            likes = d.likes; dislikes = d.dislikes; views = d.views;
+            likes = Math.max(BASE_LIKES, d.likes); dislikes = Math.max(BASE_DISLIKES, d.dislikes); views = Math.max(BASE_VIEWS, d.views);
             render();
             registerView();
           })
