@@ -1,9 +1,3 @@
-// Shared helpers for the Samuel Flot engagement API (Upstash Redis via REST).
-// Environment variables (Vercel -> project "artefato" -> Settings -> Environment
-// Variables, scope Production):
-//   UPSTASH_REDIS_REST_URL    e.g. https://xxxx.upstash.io
-//   UPSTASH_REDIS_REST_TOKEN  Upstash REST token (NOT the Redis password)
-// Base counters used when the keys do not exist yet in Redis.
 const BASE = { likes: 78, dislikes: 3, views: 560 };
 
 const URL = (process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/$/, '');
@@ -34,7 +28,6 @@ function toNum(v, fallback) {
   return Number.isNaN(n) ? fallback : n;
 }
 
-// Create the three counters with the base values, but only if missing (NX).
 async function ensureSeeded() {
   await Promise.all([
     redis('/set/likes/' + BASE.likes + '/NX'),
@@ -77,11 +70,8 @@ function cleanVoterId(v) {
   return v.trim().slice(0, 128);
 }
 
-// Abuse guard: block an IP for hours when it hammers the API.
-// Normal visitors make ~3 calls per visit, so 100 calls in 10 minutes
-// is far above any human. A blocked IP gets 429 until the block expires.
-const BLOCK_TTL_S = 7200; // 2 hours
-const RATE_WINDOW_S = 600; // 10 minutes
+const BLOCK_TTL_S = 7200;
+const RATE_WINDOW_S = 600;
 const RATE_MAX = 100;
 
 function getClientIp(req) {

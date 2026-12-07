@@ -1,7 +1,3 @@
-// POST /api/vote  body: { voterId: string, vote: "like" | "dislike" | null }
-// Like and dislike are mutually exclusive; the same voterId never counts twice.
-// vote === null (or anything else) removes the current vote.
-// Response: { likes, dislikes, views, vote, backend: true }
 const { CONFIGURED, BASE, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId, checkAbuse } = require('./_lib');
 
 module.exports = async (req, res) => {
@@ -32,8 +28,6 @@ module.exports = async (req, res) => {
     if (vote === 'dislike') commands.push(['INCR', 'dislikes']);
     if (vote) commands.push(['SET', key, vote]);
     else commands.push(['DEL', key]);
-    // One pipeline round-trip for the counter changes + vote record.
-    // (Not a transaction: a tiny race window is acceptable at this scale.)
     await redis('/pipeline', { method: 'POST', body: commands });
     const stats = await getStats();
     return sendJson(res, 200, { likes: stats.likes, dislikes: stats.dislikes, views: stats.views, vote, backend: true });

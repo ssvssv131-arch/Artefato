@@ -1,6 +1,3 @@
-// GET /api/stats -> { likes, dislikes, views, backend: true|false }
-// When the Upstash env vars are missing, returns the base values with
-// backend:false (the frontend then keeps its localStorage behaviour).
 const { getStats, sendJson, BASE, checkAbuse } = require('./_lib');
 
 module.exports = async (req, res) => {

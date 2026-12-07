@@ -1,7 +1,3 @@
-// POST /api/view  body: { voterId: string }
-// Counts +1 view per voter per hour (server-side guard). The frontend also
-// only calls once per session via sessionStorage.
-// Response: { likes, dislikes, views, backend: true }
 const { CONFIGURED, BASE, redis, ensureSeeded, getStats, sendJson, readBody, cleanVoterId, checkAbuse } = require('./_lib');
 
 module.exports = async (req, res) => {
