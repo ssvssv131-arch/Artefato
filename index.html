@@ -481,50 +481,6 @@
       .reveal .play-in.in{ animation:playin 1.15s cubic-bezier(.22,.61,.36,1); }
       @keyframes playin{ from{ opacity:0; transform:translateY(60px); } to{ opacity:1; transform:translateY(0); } }
 
-      .engage-bar{
-        position:fixed; left:50%; transform:translateX(-50%);
-        bottom:calc(12px + env(safe-area-inset-bottom, 0px));
-        z-index:50;
-        display:flex; align-items:center; gap:6px;
-        padding:7px 12px;
-        border-radius:999px;
-        background:rgba(216,232,245,.55);
-        -webkit-backdrop-filter:blur(14px) saturate(1.25);
-        backdrop-filter:blur(14px) saturate(1.25);
-        border:1px solid rgba(21,51,79,.28);
-        box-shadow:0 10px 28px rgba(10,30,51,.22), inset 0 1px 0 rgba(255,255,255,.55);
-        color:#15334f;
-        font-family:"Jost", system-ui, sans-serif;
-      }
-      .vote-btn{
-        display:inline-flex; align-items:center; gap:7px;
-        min-height:40px; padding:6px 12px;
-        border:0; border-radius:999px;
-        background:transparent; color:#15334f;
-        font-family:inherit; font-size:15px; font-weight:400;
-        letter-spacing:.04em;
-        cursor:pointer;
-        transition:background .2s ease, color .2s ease, transform .1s ease;
-      }
-      .vote-btn svg{ width:19px; height:19px; flex:none; display:block; }
-      .vote-btn:hover{ background:rgba(21,51,79,.09); }
-      .vote-btn:active{ transform:scale(.93); }
-      .vote-btn .vote-count{ font-variant-numeric:tabular-nums; line-height:1; }
-      .vote-btn.is-active[data-vote="like"]{ background:rgba(38,102,196,.16); color:#1d5fc4; }
-      .vote-btn.is-active[data-vote="dislike"]{ background:rgba(192,86,74,.14); color:#b34a3e; }
-      .engage-sep{
-        width:1px; height:22px; flex:none;
-        background:rgba(21,51,79,.28);
-        margin:0 3px;
-      }
-      .views-count{
-        display:inline-flex; align-items:center; gap:7px;
-        padding:6px 10px 6px 6px;
-        font-size:15px; letter-spacing:.04em; line-height:1;
-        font-variant-numeric:tabular-nums;
-        color:#15334f;
-      }
-      .views-count svg{ width:21px; height:21px; flex:none; display:block; }
       .top-bar{
         position:fixed; left:0; right:0;
         top:env(safe-area-inset-top, 0px);
@@ -556,10 +512,6 @@
         .top-bar-light{ animation:none !important; }
       }
       @media (prefers-reduced-motion: reduce){
-        .vote-btn{ transition:none !important; }
-      }
-
-      @media (prefers-reduced-motion: reduce){
         .scroll-hint, .scroll-hint-label, .word, .ornament{ animation:none !important; }
         .scroll-hint{ transition:none !important; }
         .scroll-hint-label{ transition:none !important; }
@@ -580,21 +532,6 @@
       <span class="top-bar-text">
         <span>Ainda estou desempregado.</span>
         <span>Marque uma entrevista comigo.</span>
-      </span>
-    </div>
-    <div class="engage-bar" role="group" aria-label="Curtidas, não curtidas e visualizações">
-      <button class="vote-btn" id="likeBtn" type="button" data-vote="like" aria-pressed="false" aria-label="Curtir">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 21h3.2V9.5H2V21zm20.1-11.1c0-1.1-.9-2-2-2h-6.4l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2.1z"/></svg>
-        <span class="vote-count" id="likeCount">78</span>
-      </button>
-      <button class="vote-btn" id="dislikeBtn" type="button" data-vote="dislike" aria-pressed="false" aria-label="Não curtir">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.8 3h-3.2v11.5h3.2V3zM1.9 14.1c0 1.1.9 2 2 2h6.4l-.95 4.57-.03.32c0 .41.17.79.44 1.06L10.83 23l6.58-6.59c.37-.36.59-.86.59-1.41V5c0-1.1-.9-2-2-2H7c-.83 0-1.54.5-1.84 1.22L2.14 11.27c-.09.23-.14.47-.14.73v2.1z"/></svg>
-        <span class="vote-count" id="dislikeCount">3</span>
-      </button>
-      <span class="engage-sep" aria-hidden="true"></span>
-      <span class="views-count" aria-label="Visualizações">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-        <span id="viewCount">560</span>
       </span>
     </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1183,8 +1120,7 @@
           void hint.offsetWidth;
 
           var centerX = (window.innerWidth - size) / 2;
-          var engageBar = document.querySelector('.engage-bar');
-          var barTop = engageBar ? engageBar.getBoundingClientRect().top : window.innerHeight - 68;
+          var barTop = window.innerHeight - 68;
           var bottomY = barTop - 12 - size;
           var dx = centerX - rect.left;
           var dyDown = bottomY - rect.top;
@@ -1275,153 +1211,6 @@
         }, { passive: true });
       })();
 
-
-            (function () {
-        var likeBtn = document.getElementById('likeBtn');
-        var dislikeBtn = document.getElementById('dislikeBtn');
-        var likeCount = document.getElementById('likeCount');
-        var dislikeCount = document.getElementById('dislikeCount');
-        var viewCount = document.getElementById('viewCount');
-        if (!likeBtn || !dislikeBtn || !likeCount || !dislikeCount || !viewCount) return;
-
-        var mem = {};
-        function read(key, fallback) {
-          try {
-            var v = window.localStorage.getItem(key);
-            return v === null ? fallback : v;
-          } catch (e) {
-            return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : fallback;
-          }
-        }
-        function write(key, value) {
-          mem[key] = value;
-          try { window.localStorage.setItem(key, value); } catch (e) {}
-        }
-        function readNum(key) {
-          var n = parseInt(read(key, '0'), 10);
-          return isNaN(n) || n < 0 ? 0 : n;
-        }
-        function getVoterId() {
-          var id = read('samuel-flot:voterId', '');
-          if (!id) {
-            id = (window.crypto && window.crypto.randomUUID)
-              ? window.crypto.randomUUID()
-              : ('v-' + Date.now() + '-' + Math.floor(Math.random() * 1e9));
-            write('samuel-flot:voterId', id);
-          }
-          return id;
-        }
-
-        var BASE_LIKES = 78;
-        var BASE_DISLIKES = 3;
-        var BASE_VIEWS = 560;
-
-        var likes = BASE_LIKES + readNum('samuel-flot:likes');
-        var dislikes = BASE_DISLIKES + readNum('samuel-flot:dislikes');
-        var views = BASE_VIEWS + readNum('samuel-flot:views');
-        var vote = read('samuel-flot:vote', '');
-        if (vote !== 'like' && vote !== 'dislike') vote = '';
-        var apiUp = false;
-
-        function fmt(n) { return n.toLocaleString('pt-BR'); }
-        function render() {
-          likeCount.textContent = fmt(Math.max(BASE_LIKES, likes));
-          dislikeCount.textContent = fmt(Math.max(BASE_DISLIKES, dislikes));
-          viewCount.textContent = fmt(Math.max(BASE_VIEWS, views));
-          likeBtn.classList.toggle('is-active', vote === 'like');
-          dislikeBtn.classList.toggle('is-active', vote === 'dislike');
-          likeBtn.setAttribute('aria-pressed', vote === 'like' ? 'true' : 'false');
-          dislikeBtn.setAttribute('aria-pressed', vote === 'dislike' ? 'true' : 'false');
-        }
-
-        function saveCounts() {
-          write('samuel-flot:likes', String(Math.max(0, likes - BASE_LIKES)));
-          write('samuel-flot:dislikes', String(Math.max(0, dislikes - BASE_DISLIKES)));
-          write('samuel-flot:vote', vote);
-        }
-
-        function postVote(v) {
-          fetch('/api/vote', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ voterId: getVoterId(), vote: v })
-          })
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (d) {
-              if (!d || d.backend !== true || typeof d.likes !== 'number') return;
-              apiUp = true;
-              likes = Math.max(BASE_LIKES, d.likes); dislikes = Math.max(BASE_DISLIKES, d.dislikes); views = Math.max(BASE_VIEWS, d.views);
-              vote = d.vote === 'like' || d.vote === 'dislike' ? d.vote : '';
-              saveCounts();
-              render();
-            })
-            .catch(function () {});
-        }
-
-        function registerView() {
-          try {
-            if (window.sessionStorage.getItem('samuel-flot:viewed')) return;
-            window.sessionStorage.setItem('samuel-flot:viewed', '1');
-          } catch (e) { return; }
-          fetch('/api/view', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ voterId: getVoterId() })
-          })
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (d) {
-              if (!d || d.backend !== true || typeof d.views !== 'number') return;
-              views = Math.max(BASE_VIEWS, d.views);
-              render();
-            })
-            .catch(function () {});
-        }
-
-        likeBtn.addEventListener('click', function () {
-          if (vote === 'like') {
-            likes = Math.max(BASE_LIKES, likes - 1);
-            vote = '';
-          } else {
-            if (vote === 'dislike') dislikes = Math.max(BASE_DISLIKES, dislikes - 1);
-            likes++;
-            vote = 'like';
-          }
-          saveCounts();
-          render();
-          postVote(vote === '' ? null : vote);
-        });
-
-        dislikeBtn.addEventListener('click', function () {
-          if (vote === 'dislike') {
-            dislikes = Math.max(BASE_DISLIKES, dislikes - 1);
-            vote = '';
-          } else {
-            if (vote === 'like') likes = Math.max(BASE_LIKES, likes - 1);
-            dislikes++;
-            vote = 'dislike';
-          }
-          saveCounts();
-          render();
-          postVote(vote === '' ? null : vote);
-        });
-
-        render();
-
-        fetch('/api/stats')
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d || d.backend !== true || typeof d.likes !== 'number') throw new Error('no backend');
-            apiUp = true;
-            likes = Math.max(BASE_LIKES, d.likes); dislikes = Math.max(BASE_DISLIKES, d.dislikes); views = Math.max(BASE_VIEWS, d.views);
-            render();
-            registerView();
-          })
-          .catch(function () {
-            views = views + 1;
-            write('samuel-flot:views', String(views - BASE_VIEWS));
-            render();
-          });
-      })();
     </script>
     <script>
       (function () {
