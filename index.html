@@ -828,6 +828,7 @@
         var FADE_S = 5;
         var started = false;
         var fadeTimer = null;
+        var pausedOnLeave = false;
 
         function fadeTick() {
           var d = audio.duration;
@@ -842,7 +843,31 @@
 
         audio.addEventListener('ended', function () {
           if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = null; }
+          pausedOnLeave = false;
           audio.volume = 0;
+        });
+
+        function pauseOnLeave() {
+          if (!started || audio.paused || audio.ended) return;
+          pausedOnLeave = true;
+          try { audio.pause(); } catch (e) {}
+        }
+
+        function resumeOnReturn() {
+          if (!pausedOnLeave || audio.ended) return;
+          pausedOnLeave = false;
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () { pausedOnLeave = true; });
+          if (!fadeTimer) fadeTimer = window.setInterval(fadeTick, 100);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) pauseOnLeave();
+          else resumeOnReturn();
+        });
+        window.addEventListener('pagehide', pauseOnLeave);
+        window.addEventListener('pageshow', function () {
+          if (!document.hidden) resumeOnReturn();
         });
 
         window.__startBgMusic = function () {
