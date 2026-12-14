@@ -434,28 +434,33 @@
       }
       .about-text p strong{ font-weight:400; color:#050f1a; }
       .contact-row{
-        display:flex; flex-wrap:wrap; gap:16px;
+        display:flex; flex-wrap:wrap; gap:56px;
         margin-top:22px;
-        align-items:center;
+        align-items:flex-start;
         justify-content:center;
       }
       .contact-btn{
-        display:inline-flex; align-items:center; justify-content:center;
-        width:60px; height:60px; min-height:60px; padding:0;
-        color:var(--inkdark); text-decoration:none;
+        display:inline-flex; flex-direction:column; align-items:center; justify-content:flex-start;
+        gap:8px; width:88px; padding:0;
+        color:#10293f; text-decoration:none;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .contact-icon{
+        display:flex; align-items:center; justify-content:center;
+        width:60px; height:60px; flex:none;
         background:rgba(255,255,255,.5);
         border:1.5px solid rgba(21,51,79,.3);
         border-radius:50%;
         transition:background .2s ease, border-color .2s ease, transform .15s ease;
       }
       .contact-btn svg{ width:32px; height:32px; flex:none; display:block; }
-      .contact-btn:hover{ background:rgba(21,51,79,.08); border-color:rgba(21,51,79,.5); }
-      .contact-btn:active{ transform:scale(.94); }
-      .contact-btn.wa:hover{ border-color:rgba(37,211,102,.65); background:rgba(37,211,102,.10); }
-      .contact-btn.mail:hover{ border-color:rgba(21,51,79,.5); background:rgba(21,51,79,.08); }
+      .contact-label{ font-size:15px; line-height:1.2; letter-spacing:.02em; color:#10293f; }
+      .contact-btn:hover .contact-icon{ background:rgba(21,51,79,.08); border-color:rgba(21,51,79,.5); }
+      .contact-btn:active .contact-icon{ transform:scale(.94); }
+      .contact-btn.wa:hover .contact-icon{ border-color:rgba(37,211,102,.65); background:rgba(37,211,102,.10); }
+      .contact-btn.mail:hover .contact-icon{ border-color:rgba(21,51,79,.5); background:rgba(21,51,79,.08); }
       @media (max-width:560px){
-        .contact-row{ flex-direction:row; align-items:center; justify-content:center; }
-        .contact-btn{ justify-content:center; }
+        .contact-row{ flex-direction:row; gap:40px; align-items:flex-start; justify-content:center; }
       }
 
       .reveal .drop, .reveal .rise, .reveal .from-left, .reveal .from-right{
@@ -652,18 +657,20 @@
               <p class="drop d1">Quer saber mais sobre mim? Fale comigo:</p>
               <div class="contact-row play-in">
                 <a class="contact-btn wa" href="https://wa.me/5531998106301" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-                  <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true" focusable="false">
+                  <span class="contact-icon"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true" focusable="false">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                  </svg>
+                  </svg></span>
+                  <span class="contact-label">WhatsApp</span>
                 </a>
                 <a class="contact-btn mail" href="mailto:ssvssv131@gmail.com" aria-label="Enviar e-mail pelo Gmail">
-                  <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <span class="contact-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
                     <path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75V40h7c1.657 0 3-1.343 3-3V16.2z"/>
                     <path fill="#1e88e5" d="M3 16.2l3.614 1.71L13 23.7V40H6c-1.657 0-3-1.343-3-3V16.2z"/>
                     <polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/>
                     <path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859C9.132 8.301 8.228 8 7.298 8h0C4.924 8 3 9.924 3 12.298z"/>
                     <path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341C38.868 8.301 39.772 8 40.702 8h0C43.076 8 45 9.924 45 12.298z"/>
-                  </svg>
+                  </svg></span>
+                  <span class="contact-label">Email</span>
                 </a>
               </div>
             </div>
