@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#dce9f4" />
-    <meta name="description" content="Samuel da Silva Vieira — programador e especialista em cibersegurança de websites, 19 anos, Recife - PE. Portfólio, certificados e contato." />
+    <meta name="description" content="Samuel da Silva Vieira — programador e especialista em cibersegurança de websites, 19 anos, Recife - PE. Portfólio, certificado e contato." />
     <link rel="icon" href="assets/penguin-ram.png" />
-    <link rel="preload" as="image" href="assets/certificado-ciee-2.jpg" fetchpriority="high" />
     <title>Currículo Digital do SSV</title>
     <script>document.documentElement.classList.add('reveal'); if ('scrollRestoration' in window.history) { try { window.history.scrollRestoration = 'manual'; } catch (e) {} } window.scrollTo(0, 0);</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -388,44 +387,6 @@
         border:1px solid rgba(21,51,79,.6);
       }
       .penguin-fig.pixel img{ image-rendering:pixelated; }
-      .certs{
-        display:flex; flex-direction:column; align-items:center;
-        gap:38px;
-        margin-top:40px;
-      }
-      .cert-fig{
-        margin:0; width:min(620px, 94vw);
-        position:relative;
-        padding:18px;
-        text-align:center;
-      }
-      .cert-fig img{
-        display:block; width:100%; height:auto;
-        aspect-ratio:1240 / 827;
-        position:relative; z-index:1;
-      }
-      .cert-frame{ position:absolute; inset:0; pointer-events:none; z-index:2; }
-      .cert-frame .cf{ position:absolute; display:block; width:44px; height:44px; }
-      .cert-frame .cf::after{ content:""; position:absolute; width:31px; height:31px; }
-      .cert-frame .cf-tl{ top:0; left:0; border-top:1.5px solid rgba(21,51,79,.88); border-left:1.5px solid rgba(21,51,79,.88); }
-      .cert-frame .cf-tl::after{ top:6px; left:6px; border-top:1px solid rgba(21,51,79,.55); border-left:1px solid rgba(21,51,79,.55); }
-      .cert-frame .cf-tr{ top:0; right:0; border-top:1.5px solid rgba(21,51,79,.88); border-right:1.5px solid rgba(21,51,79,.88); }
-      .cert-frame .cf-tr::after{ top:6px; right:6px; border-top:1px solid rgba(21,51,79,.55); border-right:1px solid rgba(21,51,79,.55); }
-      .cert-frame .cf-bl{ bottom:0; left:0; border-bottom:1.5px solid rgba(21,51,79,.88); border-left:1.5px solid rgba(21,51,79,.88); }
-      .cert-frame .cf-bl::after{ bottom:6px; left:6px; border-bottom:1px solid rgba(21,51,79,.55); border-left:1px solid rgba(21,51,79,.55); }
-      .cert-frame .cf-br{ bottom:0; right:0; border-bottom:1.5px solid rgba(21,51,79,.88); border-right:1.5px solid rgba(21,51,79,.88); }
-      .cert-frame .cf-br::after{ bottom:6px; right:6px; border-bottom:1px solid rgba(21,51,79,.55); border-right:1px solid rgba(21,51,79,.55); }
-      .cert-frame .ct{ position:absolute; display:block; background:rgba(21,51,79,.88); }
-      .cert-frame .ct-t{ top:0; left:50%; transform:translateX(-50%); width:54px; height:1.5px; }
-      .cert-frame .ct-b{ bottom:0; left:50%; transform:translateX(-50%); width:54px; height:1.5px; }
-      .cert-frame .cd{
-        position:absolute; display:block;
-        width:9px; height:9px;
-        border:1.5px solid rgba(21,51,79,.9);
-        background:transparent;
-      }
-      .cert-frame .cd-l{ left:0; top:50%; transform:translate(-50%,-50%) rotate(45deg); }
-      .cert-frame .cd-r{ right:0; top:50%; transform:translate(50%,-50%) rotate(45deg); }
       .about-text{ max-width:560px; margin:0 auto; }
       .about-text p{
         margin:0 0 16px;
@@ -650,7 +611,7 @@
 
           <div class="about-grid">
             <div class="about-text">
-              <p class="drop"><strong>Ok, vou ser direto:</strong> sou Samuel da Silva Vieira, programador e especialista em cibersegurança de websites. Tenho 19 anos, moro em Recife - PE e tenho dois certificados de informática avançada.</p>
+              <p class="drop"><strong>Ok, vou ser direto:</strong> sou Samuel da Silva Vieira, programador e especialista em cibersegurança de websites. Tenho 19 anos, moro em Recife - PE e tenho um certificado de informática.</p>
               <p class="drop d1">Trabalho com programação, informática e reparos. também sou bom criando websites e design digital.</p>
               <p class="drop d2">Sou muito legal, gosto de trocar ideia e ajudar quem precisa. E rejeito conversas improdutivas.</p>
               <p class="drop d3"><strong>Estou em busca de trabalho fixo também.</strong></p>
@@ -676,19 +637,12 @@
             </div>
           </div>
 
-          <div class="certs">
-            <figure class="cert-fig rise">
-              <span class="cert-frame" aria-hidden="true"><span class="cf cf-tl"></span><span class="cf cf-tr"></span><span class="cf cf-bl"></span><span class="cf cf-br"></span><span class="ct ct-t"></span><span class="ct ct-b"></span><span class="cd cd-l"></span><span class="cd cd-r"></span></span>
-              <img src="assets/certificado-ciee-2.jpg" width="1240" height="827" loading="eager" fetchpriority="high" decoding="async" alt="Certificado do CIEE — Centro de Integração Empresa-Escola: Samuel Da Silva Vieira concluiu com êxito o curso de Informática Avançado, com carga horária de 120 horas, desenvolvendo conhecimentos em Windows Avançado, Pacote Office (Word, Excel, PowerPoint), Internet e Segurança Digital, Redes e Conectividade e Manutenção de Computadores. Recife - PE, 16 de novembro de 2026." />
-            </figure>
-          </div>
-
           <ul class="facts">
             <li class="rise">19 anos</li>
             <li class="rise">Recife - PE</li>
             <li class="rise">Programador</li>
             <li class="rise">Cibersegurança de websites</li>
-            <li class="rise">2 certificados de informática avançada</li>
+            <li class="rise">1 certificado de informática</li>
           </ul>
         </div>
 
